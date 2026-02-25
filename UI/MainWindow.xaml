@@ -1,0 +1,33 @@
+<Window x:Class="PCS_2wtll_1part.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление библиотекой" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,10">
+            <ComboBox x:Name="GenreFilter" Width="150" Margin="0,0,10,0" Text="Жанр"/>
+            <ComboBox x:Name="AuthorFilter" Width="150" Margin="0,0,10,0" Text="Автор"/>
+            <TextBox x:Name="TitleSearch" Width="200" Margin="0,0,10,0" Text="Поиск по названию"/>
+            <Button Content="Поиск" Width="80" Click="OnSearchClick"/>
+        </StackPanel>
+        <DataGrid x:Name="BooksGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="*"/>
+                <DataGridTextColumn Header="Автор" Binding="{Binding AuthorName}" Width="150"/>
+                <DataGridTextColumn Header="Жанр" Binding="{Binding GenreName}" Width="120"/>
+                <DataGridTextColumn Header="Год" Binding="{Binding PublishYear}" Width="80"/>
+                <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="120"/>
+                <DataGridTextColumn Header="В наличии" Binding="{Binding QuantityInStock}" Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <StackPanel Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Добавить" Width="100" Margin="0,0,10,0" Click="OnAddClick"/>
+            <Button Content="Редактировать" Width="100" Margin="0,0,10,0" Click="OnEditClick"/>
+            <Button Content="Удалить" Width="100" Click="OnDeleteClick"/>
+        </StackPanel>
+    </Grid>
+</Window>
