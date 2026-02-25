@@ -23,8 +23,10 @@ namespace PCS_2wtll_1part.Windows
         }
 
         private void LoadData()
-        {
-            // Загрузка авторов
+        {            // Очистим комбобоксы грёбере их загрузки
+            AuthorBox.Items.Clear();
+            GenreBox.Items.Clear();
+                        // Загрузка авторов
             var authors = _context.Authors.ToList();
             AuthorBox.Items.Add("-- Выберите автора --");
             foreach (var author in authors)
@@ -99,7 +101,8 @@ namespace PCS_2wtll_1part.Windows
                 if (AuthorBox.SelectedIndex > 0)
                 {
                     string selectedAuthor = AuthorBox.SelectedItem.ToString();
-                    var author = _context.Authors.FirstOrDefault(a => $"{a.FirstName} {a.LastName}" == selectedAuthor);
+                    var authors = _context.Authors.ToList();
+                    var author = authors.FirstOrDefault(a => $"{a.FirstName} {a.LastName}" == selectedAuthor);
                     _currentBook.AuthorId = author?.Id;
                 }
                 else if (!string.IsNullOrWhiteSpace(NewAuthorBox.Text))
@@ -109,7 +112,7 @@ namespace PCS_2wtll_1part.Windows
                     {
                         FirstName = parts.Length > 0 ? parts[0] : "Неизвестный",
                         LastName = parts.Length > 1 ? parts[1] : "",
-                        BirthDate = DateTime.Now,
+                        BirthDate = new DateTime(1950, 1, 1),
                         Country = ""
                     };
                     _context.Authors.Add(newAuthor);
@@ -122,11 +125,19 @@ namespace PCS_2wtll_1part.Windows
                 }
 
                 // Обработка жанра
-                if (GenreBox.SelectedIndex > 0)
+                if (GenreBox.SelectedIndex > 0 && GenreBox.SelectedItem != null)
                 {
                     string selectedGenre = GenreBox.SelectedItem.ToString();
-                    var genre = _context.Genres.FirstOrDefault(g => g.Name == selectedGenre);
-                    _currentBook.GenreId = genre?.Id;
+                    var genres = _context.Genres.ToList();
+                    var genre = genres.FirstOrDefault(g => g.Name == selectedGenre);
+                    if (genre != null)
+                    {
+                        _currentBook.GenreId = genre.Id;
+                    }
+                    else
+                    {
+                        _currentBook.GenreId = null;
+                    }
                 }
                 else if (!string.IsNullOrWhiteSpace(NewGenreBox.Text))
                 {

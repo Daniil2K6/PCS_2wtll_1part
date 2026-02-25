@@ -64,15 +64,17 @@ namespace PCS_2wtll_1part
         private void LoadData()
         {
             // Загрузка авторов из БД
+            AuthorFilter.Items.Clear();
             var authors = _context.Authors.ToList();
-            AuthorFilter.Items.Add("-- Все авторы --");
+            AuthorFilter.Items.Add("— Все авторы —");
             foreach (var author in authors)
                 AuthorFilter.Items.Add($"{author.FirstName} {author.LastName}");
             AuthorFilter.SelectedIndex = 0;
 
-            // Загрузка жанров из БД
+            // Загружаем жанры из БД
+            GenreFilter.Items.Clear();
             var genres = _context.Genres.ToList();
-            GenreFilter.Items.Add("-- Все жанры --");
+            GenreFilter.Items.Add("— Все жанры —");
             foreach (var genre in genres)
                 GenreFilter.Items.Add(genre.Name);
             GenreFilter.SelectedIndex = 0;
@@ -101,6 +103,25 @@ namespace PCS_2wtll_1part
             }
 
             BooksGrid.ItemsSource = allBooks.ToList();
+        }
+
+        private void ReloadFilters()
+        {
+            // Перезагружаем авторов в фильтры
+            AuthorFilter.Items.Clear();
+            var authors = _context.Authors.ToList();
+            AuthorFilter.Items.Add("— Все авторы —");
+            foreach (var author in authors)
+                AuthorFilter.Items.Add($"{author.FirstName} {author.LastName}");
+            AuthorFilter.SelectedIndex = 0;
+
+            // Перезагружаем жанры в фильтры
+            GenreFilter.Items.Clear();
+            var genres = _context.Genres.ToList();
+            GenreFilter.Items.Add("— Все жанры —");
+            foreach (var genre in genres)
+                GenreFilter.Items.Add(genre.Name);
+            GenreFilter.SelectedIndex = 0;
         }
 
         private void OnSearchClick(object sender, RoutedEventArgs e)
@@ -142,6 +163,7 @@ namespace PCS_2wtll_1part
             if (window.ShowDialog() == true)
             {
                 RefreshBooks();
+                ReloadFilters();
                 MessageBox.Show("Книга успешно добавлена.", "Добавление", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
@@ -157,6 +179,7 @@ namespace PCS_2wtll_1part
                     if (window.ShowDialog() == true)
                     {
                         RefreshBooks();
+                        ReloadFilters();
                         MessageBox.Show("Книга успешно отредактирована.", "Редактирование", MessageBoxButton.OK, MessageBoxImage.Information);
                     }
                 }
