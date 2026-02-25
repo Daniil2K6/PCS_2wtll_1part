@@ -13,10 +13,10 @@ namespace PCS_2wtll_1part.Windows
         private Book _currentBook;
         public Book SavedBook { get; private set; }
 
-        public AddEditBookWindow(Book book = null)
+        public AddEditBookWindow(Book book = null, LibraryContext context = null)
         {
             InitializeComponent();
-            _context = new LibraryContext();
+            _context = context ?? new LibraryContext();
             _currentBook = book;
             LoadData();
             FillForm();
@@ -80,9 +80,9 @@ namespace PCS_2wtll_1part.Windows
                     return;
                 }
 
-                if (!int.TryParse(QuantityBox.Text, out int quantity))
+                if (!int.TryParse(QuantityBox.Text, out int quantity) || quantity < 0)
                 {
-                    MessageBox.Show("Пожалуйста, введите корректное количество.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show("Пожалуйста, введите корректное количество (0 или больше).", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
@@ -151,7 +151,21 @@ namespace PCS_2wtll_1part.Windows
                 }
                 else
                 {
-                    _context.Books.Update(_currentBook);
+                    // Переприсоединяем объект если он был отсоединён
+                    var existingBook = _context.Books.Find(_currentBook.Id);
+                    if (existingBook != null)
+                    {
+                        existingBook.Title = _currentBook.Title;
+                        existingBook.PublishYear = _currentBook.PublishYear;
+                        existingBook.ISBN = _currentBook.ISBN;
+                        existingBook.QuantityInStock = _currentBook.QuantityInStock;
+                        existingBook.AuthorId = _currentBook.AuthorId;
+                        existingBook.GenreId = _currentBook.GenreId;
+                    }
+                    else
+                    {
+                        _context.Books.Update(_currentBook);
+                    }
                 }
                 
                 _context.SaveChanges();

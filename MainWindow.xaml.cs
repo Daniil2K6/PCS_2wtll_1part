@@ -138,7 +138,7 @@ namespace PCS_2wtll_1part
 
         private void OnAddClick(object sender, RoutedEventArgs e)
         {
-            var window = new AddEditBookWindow();
+            var window = new AddEditBookWindow(null, _context);
             if (window.ShowDialog() == true)
             {
                 RefreshBooks();
@@ -150,10 +150,10 @@ namespace PCS_2wtll_1part
         {
             if (BooksGrid.SelectedItem is BookViewModel viewModel)
             {
-                var book = _context.Books.Find(viewModel.Id);
+                var book = _context.Books.Include(b => b.Author).Include(b => b.Genre).FirstOrDefault(b => b.Id == viewModel.Id);
                 if (book != null)
                 {
-                    var window = new AddEditBookWindow(book);
+                    var window = new AddEditBookWindow(book, _context);
                     if (window.ShowDialog() == true)
                     {
                         RefreshBooks();
